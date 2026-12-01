@@ -22,40 +22,13 @@ html,body{overflow-x:hidden}
 .pin{letter-spacing:.5em;text-align:center}
 .msg-err{color:#ffb4a8;font-size:13.5px;text-align:center;margin-top:10px;min-height:18px}
 
-/* Kartu sesi & RPP */
-.kls .isi small{display:block}
-.rppbox{padding:14px;margin:10px 0}
-.rppbox .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.rppbox .materi{font-size:17px;font-weight:600;margin:4px 0 2px;line-height:1.4}
-.fase{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
-.fase td{padding:7px 0;border-top:1px solid rgba(255,255,255,.1);vertical-align:top}
-.fase td:last-child{text-align:right;color:var(--muted);white-space:nowrap;padding-left:10px}
-.fase td em{display:block;font-style:normal;color:var(--muted);font-size:12.5px}
-
-/* Nilai cepat */
-.nilai{display:flex;gap:6px;flex-wrap:wrap}
-.nilai button{flex:1;min-width:52px;min-height:44px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-weight:700}
-.nilai button.on{background:var(--amber);color:#241a00;border-color:var(--amber)}
-
+.masuk .top,.masuk .nav{display:none}
+.demo-only{display:none}.demo .demo-only{display:block}
+.masuk .demo-only{display:none}
 /* Pemindai QR */
 .scan{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1;background:#000;margin:6px 0}
 .scan video{width:100%;height:100%;object-fit:cover}
 .scan .frame{position:absolute;inset:18%;border:3px solid var(--amber);border-radius:22px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
-
-/* Progres murid */
-.bar2{height:8px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden;margin:10px 0 6px}
-.bar2 i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#2fd0c4,#bff7f1);box-shadow:0 0 12px rgba(47,208,196,.6)}
-.alamat{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--muted);margin-top:8px}
-.alamat a{color:var(--amber2);font-weight:600;white-space:nowrap;margin-left:auto}
-
-/* Ujroh */
-.ujr-total{padding:18px;margin-bottom:12px;text-align:center}
-.ujr-total small{color:var(--muted);font-size:13px}
-.ujr-total b{display:block;font:700 34px 'Reem Kufi',sans-serif;color:var(--amber2);margin:4px 0}
-.ujr-it{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.08);font-size:14px}
-.ujr-it em{display:block;font-style:normal;color:var(--muted);font-size:12.5px}
-.step-u{display:flex;gap:6px;margin-top:10px}
-.step-u span{flex:1;font-size:11px;text-align:center;padding:6px 2px;border-radius:10px;background:rgba(255,255,255,.06);color:var(--muted)}
-.step-u span.on{background:rgba(47,208,196,.18);color:#bff7f1}
-.spin{display:grid;place-items:center;padding:40px;color:var(--muted)}
-.sheet{background:linear-gradient(170deg,rgba(6,72,78,.97),rgba(3,38,42,.97))!important}
+.step-u{display:flex;gap:6px;margin-top:10px;position:relative}
+.step-u span{flex:1;font-size:11px;text-align:center;padding:6px 2px;border-radius:10px;background:rgba(255,255,255,.08);color:var(--muted)}
+.step-u span.on{background:rgba(47,208,196,.2);color:#bff7f1}

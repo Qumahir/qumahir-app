@@ -8,18 +8,29 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Qumahir Guru">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="icon" href="assets/icon-192.png">
 <title>Qumahir Guru</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="masuk">
 <div class="stage" aria-hidden="true">
   <div class="blob b2"></div><div class="blob b1"></div><div class="blob b3"></div><div class="blob b4"></div>
   <img class="q q1" src="assets/logo-icon-bg.png" alt="">
   <img class="q q2" src="assets/logo-icon-bg.png" alt="">
 </div>
-<div class="app" id="app"></div>
-<nav class="nav hidden" id="nav"></nav>
+<div class="app">
+  <div class="top">
+    <div class="mark glass"><img src="assets/logo-icon.png" alt="Qumahir"></div>
+    <img class="word" src="assets/logo-word-white.png" alt="Qumahir">
+    <div class="sp"></div>
+    <button class="ic glass" aria-label="Notifikasi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="dot"></span></button>
+    <button class="ic glass" aria-label="Profil" data-tab="profil"><img id="topFoto" src="assets/ustadz-face.webp" alt=""></button>
+  </div>
+  <div class="demo-bar demo-only">Mode demo · data contoh</div>
+  <main id="view"></main>
+</div>
+<nav class="nav" id="nav"></nav>
 <div id="sheet" class="sheet-bg hidden"></div>
 <script type="module" src="/src/main.js"></script>
 </body>

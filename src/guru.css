@@ -1,4 +1,3 @@
-
 /* VOICE: tenang, hangat, modern — aplikasi guru ngaji dengan rasa iOS
    IDEA: panel kaca gelap berasap di atas latar teal malam, cahaya bokeh amber & toska, ornamen Q logo
    PICTURE: hero kartu kaca — foto guru keluar dari kartu, nama besar
@@ -303,3 +302,41 @@ textarea::placeholder{color:var(--muted)}
 .info svg{flex:none;margin-top:2px}
 .info.warn{color:var(--amber2);background:rgba(240,162,2,.1);border-color:rgba(240,162,2,.35)}
 .hidden{display:none!important}
+html,body{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}
+.app{overflow-x:clip}
+.prep{padding:16px;margin-top:14px;border-color:rgba(240,162,2,.5)!important;background:linear-gradient(150deg,rgba(240,162,2,.16),rgba(255,255,255,.04) 60%)!important}
+.prep.siap{border-color:rgba(127,230,221,.55)!important;background:linear-gradient(150deg,rgba(47,208,196,.2),rgba(255,255,255,.04) 60%)!important}
+.phd{display:flex;align-items:center;gap:8px;color:var(--amber2)}.phd b{color:#fff;font-size:15px}
+.pgrp{background:rgba(0,0,0,.14);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:6px 12px 2px;margin-top:8px}
+.pgrp>em{display:block;font-style:normal;font-size:11.5px;color:var(--amber2);font-weight:600;letter-spacing:.3px}
+.prep .mmeta span{display:inline-flex;align-items:center;gap:4px}
+.umum,.tant{padding:14px 16px;margin-top:12px}
+.umum.doa{border-color:rgba(127,230,221,.45)!important;background:linear-gradient(150deg,rgba(47,208,196,.18),rgba(255,255,255,.04) 60%)!important}
+.tant{border-color:rgba(240,162,2,.45)!important}
+.uhd{display:flex;align-items:center;gap:8px;color:var(--amber2)}.uhd b{color:#fff;font-size:14px}.uhd small{margin-left:auto;color:var(--muted);font-size:12px}
+.umum p{font-size:14.5px;margin:6px 0 10px;line-height:1.5}
+.uact{display:flex;align-items:center;gap:10px}.uact small{color:var(--muted);font-size:12.5px}
+.pill2{min-height:38px;padding:0 16px;border-radius:20px;font-weight:700;font-size:13px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff}
+.pill2.on{background:var(--amber);color:#241a00;border-color:var(--amber)}
+.tant h4{font-family:'Reem Kufi';font-size:18px;margin:6px 0 8px;line-height:1.2}
+.tant .hd{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--amber2);margin-top:8px}
+.ruangbtn{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;margin-top:12px;color:#fff;min-height:60px}
+.ruangbtn small{display:block;color:var(--muted);font-size:12.5px}
+.chipf{flex:none;border-radius:16px;padding:7px 13px;font-size:12.5px;font-weight:600;color:var(--muted);background:rgba(255,255,255,.07);border:1px solid var(--line);min-height:36px}
+.chipf.on{background:rgba(240,162,2,.2);border-color:var(--amber);color:var(--amber2)}
+.post{padding:14px;margin-top:10px}.post.pin{border-color:rgba(240,162,2,.5)!important}
+.phead{display:flex;gap:10px;align-items:center}.phead small{display:block;color:var(--muted);font-size:12px}.phead .av{width:40px;height:40px;font-size:16px}
+.post p{font-size:14.5px;margin:10px 0;line-height:1.55}
+.reak{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.reak small{color:var(--muted);font-size:12px;margin-left:4px}
+.reak button{border-radius:14px;padding:5px 10px;font-size:12.5px;min-height:34px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--muted)}
+.reak button.on{background:rgba(240,162,2,.2);border-color:var(--amber);color:var(--amber2)}.reak b{color:#fff}
+.halq{border-color:rgba(127,230,221,.4)!important}
+.seats{display:flex;gap:8px}.seats span{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-family:'Reem Kufi';font-size:17px;border:1.5px dashed rgba(255,255,255,.3);color:var(--muted)}
+.seats span.on{border:0;background:linear-gradient(160deg,#7fe6dd,#2fd0c4);color:#06302f}
+.renc{border-color:rgba(240,162,2,.45)!important}
+.sl{margin-bottom:10px}.sl label{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted);margin-bottom:4px}.sl label b{color:#fff}
+.sl input{width:100%;accent-color:#F0A202;height:28px}
+.rres{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;padding:12px;border-radius:16px;background:rgba(0,0,0,.16);margin:6px 0 10px}
+.rres .big{font-family:'Reem Kufi';font-size:30px;color:var(--amber2);line-height:1.1}.rres small{color:var(--muted);font-size:12px}
+.rres .umk{flex:1;min-width:140px}.rres .bar{position:relative;overflow:visible}.rres .bar em{position:absolute;top:-4px;width:2px;height:14px;background:#fff}
+.kv2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:13px}.kv2 span{color:var(--muted)}

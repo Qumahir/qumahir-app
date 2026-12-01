@@ -94,7 +94,7 @@ export async function absenQR(isi) {
   const s = SESI.find((x) => x.sesi_id === id);
   if (!s) throw new Error('QR tidak valid atau kedaluwarsa — minta wali buat ulang');
   if (s.status !== 'terjadwal') throw new Error('Sesi ini sudah diabsen');
-  s.status = 'hadir';
+  s.status = 'hadir'; s.absen_at = new Date().toISOString();
   return id;
 }
 export async function laporan(sesiId, f) {
@@ -110,3 +110,17 @@ export async function ujroh() {
   await tunda();
   return [...UJROH].sort((a, b) => b.periode.localeCompare(a.periode)).map((u) => ({ ...u, items: [...u.items] }));
 }
+export async function tidakHadir(sesiId, catatan) {
+  await tunda(400);
+  const s = SESI.find((x) => x.sesi_id === sesiId);
+  if (s.status !== 'terjadwal') throw new Error('Sesi ini tidak bisa dilaporkan tidak hadir');
+  if (!String(catatan || '').trim()) throw new Error('Tulis catatan untuk wali');
+  s.status = 'noshow_wali'; s.laporan_at = new Date().toISOString();
+  const per = s.jadwal_at.slice(0, 7) + '-01';
+  let p = UJROH.find((u) => u.periode === per);
+  if (!p) { p = { id: per, periode: per, total: 0, status: 'draft', items: [] }; UJROH.push(p); }
+  const jml = 27500 + (s.mode === 'offline' ? TARIF.transport : 0);
+  p.items.unshift({ id: s.sesi_id, jumlah: jml, ket: 'Murid tidak hadir (50%)', dibuat: s.laporan_at, sesi: { jadwal_at: s.jadwal_at, anak: { nama: s.anak_nama } } });
+  p.total += jml;
+}
+export async function ajukan() { await tunda(300); }

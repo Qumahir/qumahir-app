@@ -28,11 +28,11 @@ $$;
 create or replace function guru_sesi(p_dari timestamptz, p_sampai timestamptz)
 returns table(sesi_id uuid, kelas_id uuid, jadwal_at timestamptz, mode mode_t, status status_sesi_t,
               anak_nama text, program text, tier tier_t, cycle_nomor int, ke int, dari int,
-              laporan_at timestamptz, rating_wali int)
+              laporan_at timestamptz, rating_wali int, absen_at timestamptz)
 language sql stable security definer set search_path = public as $$
   select s.id, s.kelas_id, s.jadwal_at, s.mode, s.status, a.nama, k.program, k.tier, c.nomor,
          (select count(*)::int from sesi s2 where s2.cycle_id = s.cycle_id and s2.jadwal_at <= s.jadwal_at),
-         c.jumlah_sesi, s.laporan_at, s.rating_wali
+         c.jumlah_sesi, s.laporan_at, s.rating_wali, s.absen_at
   from sesi s
   join kelas k on k.id = s.kelas_id
   join anak a  on a.id = s.anak_id
