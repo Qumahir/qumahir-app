@@ -619,3 +619,10 @@ setInterval(() => {
     upd();
   }
 }
+
+/* Profil: tombol ganti peran bila akun punya dua peran */
+{
+  const profilAsli = PAGES.profil;
+  PAGES.profil = () => profilAsli() + ((CTX.peran || []).length > 1
+    ? '<button class="btn" data-gantiperan="1" style="margin-top:10px">Ganti peran · masuk sebagai Wali</button>' : '');
+}

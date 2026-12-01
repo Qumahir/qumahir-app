@@ -8,9 +8,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['assets/*.png', 'assets/*.webp'],
       manifest: {
-        name: 'Qumahir Guru',
-        short_name: 'Qumahir Guru',
-        description: 'Aplikasi pengajar Qumahir',
+        name: 'Qumahir',
+        short_name: 'Qumahir',
+        description: 'Aplikasi Qumahir untuk Ustadz/Ustadzah dan Wali',
         lang: 'id',
         start_url: './',
         scope: './',

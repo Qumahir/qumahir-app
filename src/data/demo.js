@@ -64,6 +64,8 @@ export async function login(wa, pin) {
   if (String(pin).length !== 6) throw new Error('PIN harus 6 digit');
   masuk = true; sessionStorageSet(true);
 }
+export async function loginGoogle() { await tunda(400); masuk = true; sessionStorageSet(true); }
+export async function peranSaya() { return ['guru', 'wali']; }
 export async function logout() { masuk = false; sessionStorageSet(false); }
 export async function sudahLogin() { return masuk; }
 

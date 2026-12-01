@@ -6,6 +6,7 @@ import * as demo from './demo.js';
 const URL = import.meta.env.VITE_SUPABASE_URL;
 const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 export const DEMO = !URL || !KEY;
+export const GOOGLE_AKTIF = DEMO || import.meta.env.VITE_GOOGLE_AKTIF === '1';
 
 const sb = DEMO ? null : createClient(URL, KEY, { auth: { persistSession: true } });
 
@@ -31,12 +32,12 @@ function pesanRamah(m = '') {
 export const api = DEMO ? demo : {
   async login(wa, pin) {
     cek(await sb.auth.signInWithPassword({ email: emailDari(wa), password: pin }));
-    const roles = cek(await sb.from('peran_user').select('peran'));
-    if (!roles.some((r) => r.peran === 'guru')) {
-      await sb.auth.signOut();
-      throw new Error('Akun ini belum terdaftar sebagai guru');
-    }
   },
+  async loginGoogle() {
+    cek(await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } }));
+  },
+  // Mencocokkan akun login dengan undangan admin (sekali), lalu mengembalikan daftar peran.
+  async peranSaya() { return cek(await sb.rpc('klaim_akun')) || []; },
   async logout() { await sb.auth.signOut(); },
   async sudahLogin() { return !!(await sb.auth.getSession()).data.session; },
   async ringkas() { return cek(await sb.rpc('guru_ringkas'))[0]; },
