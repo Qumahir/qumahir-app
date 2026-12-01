@@ -93,6 +93,7 @@ function prepList(j){const m=muridOf(j.murid),off=j.mode==='Offline';
    ['Adab',[off?'Berangkat agar tiba 5 menit lebih awal':'Masuk kelas 5 menit lebih awal','Mengucap salam & hanya di ruang belajar']]];}
 function prepCard(){
   const j=JADWAL.filter(x=>x.tgl===iso(today)&&x.status==='jadwal').sort((a,b)=>a.jam.localeCompare(b.jam))[0]; if(!j)return '';
+  const mnt0=(new Date(j.tgl+'T'+j.jam+':00')-Date.now())/6e4; if(mnt0>60||mnt0<-15)return '';
   const L=prepList(j),all=L.flatMap(g=>g[1]),done=all.filter((s,i)=>PREPCEK[j.id+':'+i]).length,siap=done===all.length;
   const mnt=Math.round((new Date(j.tgl+'T'+j.jam+':00')-Date.now())/6e4),kapan=mnt>0&&mnt<=180?mnt+' menit lagi':'pukul '+j.jam;
   let k=0;
@@ -449,7 +450,7 @@ document.addEventListener('click',e=>{
   else if(ds.rf){fRuang=ds.rf;render()}
   else if(ds.rkat){window.RKAT=ds.rkat;document.querySelectorAll('[data-rkat]').forEach(b=>b.classList.toggle('on',b===t))}
   else if(ds.rkirim&&!CTX.DEMO){toast('Ruang Qumahir aktif di Fase 2 · insyaAllah segera')}
-  else if(ds.rkirim){const v=(document.getElementById('rTxt').value||'').trim();if(!v){toast('Tulis dulu kabarnya');return}RUANG.unshift({id:'R'+Date.now(),nama:'Ustadz Ahmad Fauzi',kat:window.RKAT||'Motivasi',t:v,w:'Baru saja',r:{Barakallah:0,Aamiin:0,MasyaAllah:0}});render();toast('Terkirim ke Ruang Qumahir')}
+  else if(ds.rkirim){const v=(document.getElementById('rTxt').value||'').trim();if(!v){toast('Tulis dulu kabarnya');return}CTX.keBawah=true;RUANG.unshift({id:'R'+Date.now(),nama:GURU.gelar+' '+GURU.nama,kat:window.RKAT||'Motivasi',t:v,w:'Baru saja',r:{Barakallah:0,Aamiin:0,MasyaAllah:0}});render();toast('Terkirim ke Ruang Qumahir')}
   else if(ds.reak){const [id,k]=ds.reak.split('|'),r=RUANG.find(x=>x.id===id),key=id+k;REAKSI[key]=!REAKSI[key];r.r[k]+=REAKSI[key]?1:-1;const y=scrollY;render();scrollTo(0,y)}
   else if(ds.lapor){toast('Laporan terkirim ke admin untuk ditinjau')}
   else if(ds.halapor){toast('Form laporan halaqah: satu form, satu baris nilai per anak')}
@@ -537,3 +538,84 @@ SHEETS.ujroh = () => {
   ${P.slice(1).map((p) => `<div class="card glass"><div class="row" style="justify-content:space-between"><b>${bln(p.periode)}</b><b>${rupiah(p.total)}</b></div>${langkah(p)}</div>`).join('')}
   <p class="note">Ujroh Rp55.000/sesi + transport Rp8.000 (offline). Murid tidak hadir: 50%. Cair setelah disetujui Owner.</p>`;
 };
+
+/* ===== Ruang Qumahir: tampilan chat ===== */
+const KAT_RUANG = ['Motivasi', 'Capaian', 'Media ajar', 'Tanya'];
+const escR = (t) => String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+function pageRuangChat() {
+  const kats = ['Semua', 'Pengumuman', 'Capaian', 'Media ajar', 'Motivasi', 'Tanya'];
+  const L = RUANG.filter((r) => fRuang === 'Semua' || r.kat === fRuang);
+  const pin = L.filter((r) => r.pin), msgs = L.filter((r) => !r.pin).slice().reverse();
+  const saya = (r) => GURU.nama && r.nama.includes(GURU.nama);
+  const inisial = (n) => { const w = n.replace(/^(Ustadzah|Ustadz)\s+/, '').trim(); return (w[0] || 'Q').toUpperCase(); };
+  const reaksi = (r) => `<div class="reak2">${Object.keys(r.r).map((k) => `<button class="${REAKSI[r.id + k] ? 'on' : ''}" data-reak="${r.id}|${k}">${k}${r.r[k] ? ' ' + r.r[k] : ''}</button>`).join('')}</div>`;
+  return `<div class="head"><h2>Ruang <em>Qumahir</em></h2></div>
+  <div class="share" style="margin:0 0 10px">${kats.map((k) => `<button class="chipf ${fRuang === k ? 'on' : ''}" data-rf="${k}">${k}</button>`).join('')}</div>
+  ${pin.map((r) => `<div class="glass chatpin"><div class="uhd">${svg('spark', 15)}<b>${escR(r.nama)}</b><small>Disematkan</small></div><p>${escR(r.t)}</p>${reaksi(r)}</div>`).join('')}
+  <div class="chat">
+    ${msgs.length ? msgs.map((r) => `<div class="msg ${saya(r) ? 'me' : ''}">${saya(r) ? '' : `<div class="av">${inisial(r.nama)}</div>`}
+      <div class="bub">${saya(r) ? '' : `<div class="nm">${escR(r.nama)}</div>`}<span class="kt">${r.kat}</span>
+        <p>${escR(r.t)}</p><div class="tm">${r.w}${r.balas ? ` · ${r.balas} balasan` : ''}</div>${reaksi(r)}</div></div>`).join('')
+      : '<div class="glass empty">Belum ada kabar. Jadilah yang pertama berbagi motivasi untuk asatidz.</div>'}
+    <p class="note">Jaga adab: tanpa foto wajah murid, tanpa data pribadi wali.</p>
+  </div>
+  <div class="composer glass">
+    <button class="kat" data-rkcycle="1" aria-label="Ganti kategori">${window.RKAT || 'Motivasi'}</button>
+    <textarea id="rTxt" rows="1" placeholder="Tulis pesan…"></textarea>
+    <button class="send" data-rkirim="1" aria-label="Kirim">${svg('send', 19)}</button>
+  </div>`;
+}
+PAGES.ruang = pageRuangChat;
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-rkcycle]'); if (!b) return;
+  const i = KAT_RUANG.indexOf(window.RKAT || 'Motivasi');
+  window.RKAT = KAT_RUANG[(i + 1) % KAT_RUANG.length]; b.textContent = window.RKAT;
+});
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'rTxt') { e.target.style.height = 'auto'; e.target.style.height = Math.min(110, e.target.scrollHeight) + 'px'; }
+});
+
+/* Render: gulir ke pesan terbaru saat membuka Ruang / setelah mengirim */
+let tabSebelum = null;
+const renderDasar = render;
+render = function () {
+  renderDasar();
+  if (tab === 'ruang' && (tabSebelum !== 'ruang' || CTX.keBawah)) {
+    CTX.keBawah = false;
+    requestAnimationFrame(() => scrollTo(0, document.documentElement.scrollHeight));
+  }
+  tabSebelum = tab;
+};
+
+/* Kartu persiapan muncul/hilang sendiri sesuai jam: segarkan Home tiap menit */
+setInterval(() => {
+  if (!CTX.ready || tab !== 'home' || !sheet.classList.contains('hidden')) return;
+  if (document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName)) return;
+  const y = scrollY; render(); scrollTo(0, y);
+}, 60000);
+
+/* ===== Parallax: latar bergerak lebih pelan dari konten ===== */
+{
+  const st = document.querySelector('.stage');
+  if (st && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const q = [...st.querySelectorAll('.q')], bl = [...st.querySelectorAll('.blob')], all = q.concat(bl);
+    let tabX = 0, raf = 0;
+    const upd = () => {
+      raf = 0; const y = window.scrollY;
+      q.forEach((el, i) => (el.style.translate = `${tabX * (i ? 0.6 : 1)}px ${-y * (i ? 0.12 : 0.22)}px`));
+      bl.forEach((el, i) => (el.style.translate = `${tabX * 0.4}px ${-y * (0.05 + i * 0.03)}px`));
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('.nav [data-tab]'); if (!b) return;
+      const i = [...document.querySelectorAll('.nav [data-tab]')].indexOf(b); tabX = -i * 28;
+      all.forEach((el) => (el.style.transition = 'translate .8s cubic-bezier(.2,.8,.2,1)')); upd();
+      setTimeout(() => all.forEach((el) => (el.style.transition = '')), 850);
+    }, true);
+    document.addEventListener('scroll', (e) => {
+      const w = e.target; if (!(w instanceof Element) || !w.matches('.heroWrap')) return;
+      [...w.children].forEach((s) => { const o = s.querySelector('.orn'); if (o) o.style.translate = `${-(s.offsetLeft - w.scrollLeft) * 0.35}px 0`; });
+    }, { capture: true, passive: true });
+    upd();
+  }
+}

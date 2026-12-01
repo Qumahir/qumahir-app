@@ -1,7 +1,5 @@
 /* Tambahan khusus aplikasi produksi (di atas base.css dari pratinjau) */
-html,body{overflow-x:hidden}
-.app{padding-top:max(14px,env(safe-area-inset-top))}
-.nav{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+html,body{overflow-x:clip}
 
 .demo-bar{font-size:12px;text-align:center;padding:6px 10px;border-radius:14px;margin:-4px 0 14px;
   background:rgba(240,162,2,.16);border:1px solid rgba(240,162,2,.35);color:var(--amber2)}
@@ -32,3 +30,43 @@ html,body{overflow-x:hidden}
 .step-u{display:flex;gap:6px;margin-top:10px;position:relative}
 .step-u span{flex:1;font-size:11px;text-align:center;padding:6px 2px;border-radius:10px;background:rgba(255,255,255,.08);color:var(--muted)}
 .step-u span.on{background:rgba(47,208,196,.2);color:#bff7f1}
+
+/* Header tetap terlihat saat digulir */
+.app{padding-top:0}
+.top{position:sticky;top:0;z-index:15;margin:0 -16px 18px;padding:max(12px,env(safe-area-inset-top)) 16px 10px;
+  background:linear-gradient(180deg,#03343a,#042f34);
+  backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border-bottom:1px solid rgba(255,255,255,.08)}
+.masuk .app{padding-top:max(14px,env(safe-area-inset-top))}
+
+/* Menu bawah: 6 tombol sama lebar, rata tengah, aman dari garis home iPhone */
+.nav{bottom:calc(12px + env(safe-area-inset-bottom));padding:6px;gap:2px;align-items:stretch;
+  background:linear-gradient(150deg,rgba(30,80,85,.9),rgba(5,38,42,.94))}
+.nav button{flex:1 1 0;min-width:0;min-height:56px;padding:0;gap:4px;font-size:11px;line-height:1;white-space:nowrap}
+.nav button svg{flex:none;width:21px;height:21px}
+.nav button span{display:block;text-align:center}
+
+/* Ruang Qumahir: gaya chat */
+.chat{display:flex;flex-direction:column;gap:10px;padding-bottom:96px}
+.chatpin{padding:12px 14px;margin-bottom:12px;border-color:rgba(240,162,2,.35)}
+.chatpin p{font-size:14.5px;line-height:1.5;margin:6px 0}
+.msg{display:flex;gap:8px;align-items:flex-end;max-width:88%}
+.msg.me{margin-left:auto}
+.msg .av{width:32px;height:32px;min-width:32px;font-size:13px}
+.bub{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:18px 18px 18px 6px;padding:8px 12px 7px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.msg.me .bub{background:rgba(240,162,2,.17);border-color:rgba(240,162,2,.35);border-radius:18px 18px 6px 18px}
+.bub .nm{font-size:12.5px;font-weight:700;color:#7fe6dd;margin-bottom:2px}
+.bub .kt{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:10px;background:rgba(255,255,255,.1);color:var(--muted)}
+.bub p{font-size:14.5px;line-height:1.45;margin:4px 0 2px;word-break:break-word}
+.bub .tm{font-size:11px;color:var(--muted);text-align:right}
+.reak2{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.reak2 button{font-size:11.5px;padding:3px 8px;border-radius:12px;background:rgba(255,255,255,.08);color:var(--muted)}
+.reak2 button.on{background:rgba(240,162,2,.25);color:var(--amber2)}
+.composer{background:linear-gradient(150deg,rgba(30,80,85,.92),rgba(5,38,42,.95))!important;position:fixed;left:50%;transform:translateX(-50%);width:min(398px,calc(100% - 24px));z-index:19;
+  bottom:calc(88px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:flex-end;padding:7px;border-radius:26px}
+.composer textarea{flex:1;min-height:42px;max-height:110px;border-radius:20px;padding:10px 14px;font-size:15px;line-height:1.35;resize:none}
+.composer .send{width:42px;height:42px;min-width:42px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(160deg,#FFC23D,#F0A202);color:#241a00}
+.composer .kat{height:42px;padding:0 10px;border-radius:20px;font-size:12px;font-weight:600;color:var(--amber2);
+  background:rgba(240,162,2,.14);border:1px solid rgba(240,162,2,.3);white-space:nowrap}
