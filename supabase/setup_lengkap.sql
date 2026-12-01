@@ -685,7 +685,7 @@ insert into pengaturan(kunci,nilai,ket) values
   ('transport_per_sesi','8000','Transport guru per sesi offline (Rp)'),
   ('noshow_persen','50','Persen ujroh saat wali no-show'),
   ('cycle_berlaku_hari','21','Masa berlaku 1 cycle (hari)'),
-  ('harga_cycle_privat_tarif','null','BELUM DITETAPKAN — isi sebelum pilot'),
+  ('harga_cycle_privat_tarif','499000','Harga 1 cycle privat Ta''rif (4 sesi), offline = online'),
   ('harga_cycle_halaqah','249500','Harga halaqah per anak per cycle (Rp)'),
   ('ambang_naik_tier','85','Nilai evaluasi buku untuk naik tier'),
   ('ambang_turun_tier','70','Nilai evaluasi buku di bawah ini turun tier'),

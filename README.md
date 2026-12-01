@@ -22,7 +22,7 @@ PWA untuk guru, wali, dan admin Qumahir. Data di Supabase, tampilan di Cloudflar
 - Guru tidak bisa melihat nomor WA wali; wali melihat guru lewat `kartu_guru` (tanpa nomor & alamat).
 
 ## Belum ditetapkan
-- `harga_cycle_privat_tarif` masih `null` — isi di tabel `pengaturan` sebelum pilot.
+- Harga cycle privat Ta'rif: Rp499.000 (4 sesi; offline = online). Halaqah Rp249.500.
 
 ## Catatan login
 Login memakai nomor WA + PIN 6 digit (dipetakan ke akun Supabase Auth). OTP WA menyusul di Fase 2.
