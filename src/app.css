@@ -31,12 +31,19 @@ html,body{overflow-x:clip}
 .step-u span{flex:1;font-size:11px;text-align:center;padding:6px 2px;border-radius:10px;background:rgba(255,255,255,.08);color:var(--muted)}
 .step-u span.on{background:rgba(47,208,196,.2);color:#bff7f1}
 
-/* Header tetap terlihat saat digulir */
+/* Header: area pita teal penuh, sudut bawah membulat, tetap menempel saat digulir */
 .app{padding-top:0}
-.top{position:sticky;top:0;z-index:15;margin:0 -16px 18px;padding:max(12px,env(safe-area-inset-top)) 16px 10px;
-  background:linear-gradient(180deg,#03343a,#042f34);
-  backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
-  border-bottom:1px solid rgba(255,255,255,.08)}
+.top{position:sticky;top:0;z-index:15;margin:0 -16px 20px;padding:max(14px,env(safe-area-inset-top)) 18px 16px;
+  background:linear-gradient(180deg,#02545b 0%,#02494F 70%,#023f44 100%);
+  border-radius:0 0 30px 30px;border-bottom:1px solid rgba(255,255,255,.1);
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.06),0 14px 30px rgba(0,0,0,.35)}
+.top .mark{background:linear-gradient(150deg,#fff,#e9f4f3);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.top .pill{display:flex;align-items:center;gap:4px;padding:4px;border-radius:30px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.top .pill .ic{width:42px;height:42px;border-radius:50%;background:transparent;border:0;box-shadow:none;display:grid;place-items:center;position:relative}
+.top .pill .ic.foto{background:#fff;padding:2px;overflow:hidden}
+.top .pill .ic.foto img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.top .pill .dot{position:absolute;top:9px;right:10px}
 .masuk .app{padding-top:max(14px,env(safe-area-inset-top))}
 
 /* Menu bawah: 6 tombol sama lebar, rata tengah, aman dari garis home iPhone */
