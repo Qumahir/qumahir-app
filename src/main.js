@@ -1,6 +1,6 @@
 import './guru.css';
 import './app.css';
-import { api, DEMO, GOOGLE_AKTIF, normalWA } from './data/api.js';
+import { api, DEMO, GOOGLE_AKTIF, normalWA, URL_AWAL } from './data/api.js';
 import { muatData } from './data/peta.js';
 import { CTX, setData, render } from './ui.js';
 
@@ -99,7 +99,19 @@ document.addEventListener('click', async (e) => {
   else if (d.gantiperan) { simpanPeran(null); tampilPilihPeran(); }
 });
 
+// Jika login Google ditolak (Gmail belum didaftarkan admin), Supabase mengembalikan error di URL.
+function errorDariURL() {
+  const q = new URLSearchParams(URL_AWAL);
+  const e = q.get('error_description') || q.get('error');
+  if (!e) return null;
+  history.replaceState(null, '', location.pathname);
+  return /terdaftar|403|signup|not allowed/i.test(e)
+    ? 'Gmail ini belum terdaftar di Qumahir. Hubungi admin untuk didaftarkan.' : e.replace(/\+/g, ' ');
+}
+
 (async () => {
+  const salah = errorDariURL();
+  if (salah) return tampilLogin(salah);
   try { (await api.sudahLogin()) ? await setelahLogin() : tampilLogin(); }
   catch (e) { tampilLogin(e.message); }
 })();

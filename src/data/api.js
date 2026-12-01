@@ -8,6 +8,9 @@ const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 export const DEMO = !URL || !KEY;
 export const GOOGLE_AKTIF = DEMO || import.meta.env.VITE_GOOGLE_AKTIF === '1';
 
+// Simpan alamat awal sebelum Supabase membaca & membersihkan hasil login Google dari URL.
+export const URL_AWAL = location.search + '&' + location.hash.replace(/^#/, '');
+
 const sb = DEMO ? null : createClient(URL, KEY, { auth: { persistSession: true } });
 
 // Nomor WA → email teknis untuk Supabase Auth (pengguna tidak pernah melihat ini).
