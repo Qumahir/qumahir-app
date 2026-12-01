@@ -26,3 +26,16 @@ PWA untuk guru, wali, dan admin Qumahir. Data di Supabase, tampilan di Cloudflar
 
 ## Catatan login
 Login memakai nomor WA + PIN 6 digit (dipetakan ke akun Supabase Auth). OTP WA menyusul di Fase 2.
+
+## Menjalankan aplikasi Guru
+```bash
+npm install
+npm run dev      # buka http://localhost:5173
+npm run build    # hasil di folder dist/ (untuk Cloudflare Pages)
+```
+Tanpa file `.env`, aplikasi berjalan dalam **mode demo** (data contoh).
+Untuk data asli: salin `.env.example` → `.env`, isi URL & anon key Supabase,
+lalu jalankan `0001_fondasi.sql`, `0002_fungsi_guru.sql`, dan `seed.sql` di Supabase SQL Editor.
+
+**Cloudflare Pages:** Build command `npm run build`, output `dist`,
+environment variables `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY`.
