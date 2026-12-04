@@ -87,39 +87,61 @@ html,body{overflow-x:clip}
 .pilihperan small{color:var(--muted);font-size:13px}
 
 /* ===== Login (komposisi baru) ===== */
-.lg{min-height:calc(100svh - 40px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 6px 10px;text-align:center}
-.lg-tile{width:116px;height:116px;border-radius:34px;display:grid;place-items:center;margin-bottom:22px;
+.lg{position:relative;z-index:1;min-height:calc(100svh - 28px);max-width:360px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px 6px;text-align:center}
+.lg-tile{width:96px;height:96px;border-radius:30px;display:grid;place-items:center;margin-bottom:16px;animation:lgPop .7s cubic-bezier(.2,1.4,.4,1) both;
   background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(225,238,236,.78));
-  box-shadow:0 18px 40px rgba(0,0,0,.28),inset 0 1px 0 #fff,inset 0 -6px 14px rgba(2,73,79,.12)}
-.lg-tile img{width:66px}
-.lg-h{font-size:30px;line-height:1.1;margin:0;font-weight:700}
-.lg-sub{font:600 11.5px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.32em;color:var(--muted);margin:12px 0 26px}
-.lg-form{width:100%;display:flex;flex-direction:column;gap:12px}
-.lg-in{position:relative;display:flex;align-items:center;height:56px;border-radius:18px;
-  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 16px rgba(0,0,0,.16);transition:border-color .2s,background .2s}
-.lg-in:focus-within{border-color:var(--amber);background:rgba(255,255,255,.1)}
-.lg-in .ic{width:52px;display:grid;place-items:center;color:rgba(255,255,255,.6)}
-.lg-in input{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;color:#fff;font:16px 'Lora',serif;padding:0 14px 0 0}
+  box-shadow:0 18px 40px rgba(0,0,0,.3),inset 0 1px 0 #fff,inset 0 -6px 14px rgba(2,73,79,.12)}
+.lg-tile img{width:56px}
+.lg-h{font-size:28px;line-height:1.1;margin:0;font-weight:700}
+.lg-sub{font:600 11px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.3em;color:var(--muted);margin:10px 0 18px}
+.lg-form{width:100%;display:flex;flex-direction:column;gap:10px}
+.lg-in{position:relative;display:flex;align-items:center;height:52px;border-radius:17px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.16);transition:border-color .2s,background .2s}
+.lg-in:focus-within{border-color:var(--amber);background:rgba(255,255,255,.12)}
+.lg-in .ic{width:48px;display:grid;place-items:center;color:rgba(255,255,255,.6)}
+.lg-in input{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;color:#fff;font:16px 'Lora',serif;padding:0 12px 0 0}
 .lg-in input::placeholder{color:rgba(255,255,255,.45)}
-.lg-mata{width:48px;height:100%;display:grid;place-items:center;color:rgba(255,255,255,.5);background:none;border:0}
+.lg-mata{width:46px;height:100%;display:grid;place-items:center;color:rgba(255,255,255,.5);background:none;border:0}
 .lg-mata.on{color:var(--amber)}
 .lg-baris{display:flex;justify-content:space-between;align-items:center;margin:0 4px}
-.lg-baris a{color:var(--amber2);font-size:13.5px;font-weight:600;text-decoration:none}
-.lg-btn{position:relative;height:58px;border:0;border-radius:20px;margin-top:4px;color:#241a00;font:700 17px 'Lora',serif;
+.lg-baris a,.lg-link{color:var(--amber2);font-size:13.5px;font-weight:600;text-decoration:none}
+.lg-link{margin-top:2px}
+.lg-btn{position:relative;height:54px;border:0;border-radius:19px;color:#241a00;font:700 17px 'Lora',serif;
   background:linear-gradient(160deg,#FFC23D,#F0A202);box-shadow:0 12px 26px rgba(240,162,2,.32),inset 0 1px 0 rgba(255,255,255,.45)}
-.lg-btn i{position:absolute;right:8px;top:8px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(36,26,0,.12)}
+.lg-btn i{position:absolute;right:7px;top:7px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(36,26,0,.12)}
+.lg-btn.lg-g{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f2d2e;box-shadow:0 12px 26px rgba(0,0,0,.25)}
+.lg-btn.lg-g b{display:grid;place-items:center}
+.lg-btn.lg-g i{background:rgba(2,73,79,.08)}
 .lg-btn:disabled{opacity:.7}
-.lg .msg-err{margin-top:0;min-height:16px}
-.lg-atau{display:flex;align-items:center;gap:12px;width:86%;margin:8px 0 16px}
+.lg .msg-err{margin:8px 0 0;min-height:16px}
+.lg-cat{font-size:12.5px;color:var(--muted);margin:2px 0 0}
+.lg-coba{margin-top:2px;padding:6px 14px;border-radius:12px;border:1px dashed rgba(255,255,255,.3);background:rgba(255,255,255,.05);color:var(--muted);font:600 12.5px 'Lora',serif}
+.lg-atau{display:flex;align-items:center;gap:12px;width:100%;margin:16px 0 12px}
 .lg-atau::before,.lg-atau::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.18)}
 .lg-atau span{font:600 10.5px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.28em;color:var(--muted)}
-.lg-sos{display:flex;gap:16px;justify-content:center}
-.lg-tilekecil{width:66px;height:66px;border-radius:20px;display:grid;place-items:center;border:0;
-  background:linear-gradient(150deg,rgba(255,255,255,.96),rgba(228,238,236,.85));box-shadow:0 10px 22px rgba(0,0,0,.25),inset 0 1px 0 #fff}
-.lg-cat{font-size:12.5px;color:var(--muted);margin:10px 0 0}
-.lg-kaki{font:600 10.5px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.3em;color:rgba(255,255,255,.45);margin:auto 0 0;padding-top:26px}
+.lg-sos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
+.lg-peran{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:84px;border-radius:22px;color:#e8f4f2;
+  font:600 13px 'Lora',serif;background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 22px rgba(0,0,0,.22);
+  transition:transform .2s,background .2s,border-color .2s;animation:lgPop .6s cubic-bezier(.2,1.4,.4,1) both}
+.lg-peran:nth-child(2){animation-delay:.08s}.lg-peran:nth-child(3){animation-delay:.16s}
+.lg-peran:active{transform:scale(.96)}
+.lg-peran.on{background:linear-gradient(150deg,rgba(255,255,255,.96),rgba(228,238,236,.86));color:#02494F;border-color:#fff}
+.lg-peran.on svg{color:#F0A202}
+.lg::before{content:'';flex:1 1 0}
+.lg-kaki{flex:1 1 0;display:flex;align-items:flex-end;justify-content:center;font:600 10.5px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.3em;color:rgba(255,255,255,.45);margin:0;padding-top:20px}
 .lg-kaki b{color:var(--amber);font-weight:400;margin:0 6px}
-.lg-demo{margin-top:18px;width:100%;text-align:center}
-.lg-demo span{font:600 10px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.26em;color:var(--muted)}
-.lg-demo div{display:flex;gap:8px;margin-top:8px}
-.lg-demo button{flex:1;height:40px;border-radius:14px;border:1px dashed rgba(255,255,255,.28);background:rgba(255,255,255,.05);color:#fff;font:600 13.5px 'Lora',serif}
+/* Ornamen kaca yang "muncul" lalu melayang pelan */
+.lg-orn{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.lg-orn i{position:absolute;border-radius:50%;background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset -10px -14px 30px rgba(2,73,79,.25),0 20px 50px rgba(0,0,0,.25);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:lgPop .9s cubic-bezier(.2,1.4,.4,1) both,lgFloat 9s ease-in-out infinite alternate}
+.lg-orn .o1{width:260px;height:260px;left:-120px;top:-110px;animation-delay:.05s,1s}
+.lg-orn .o2{width:150px;height:150px;right:-70px;top:26%;animation-delay:.2s,1.2s}
+.lg-orn .o3{width:200px;height:200px;left:-110px;bottom:-70px;animation-delay:.35s,1.4s}
+.lg-orn .o4{width:240px;height:240px;right:-120px;bottom:-120px;animation-delay:.5s,1.6s}
+.lg-orn .o5{width:30px;height:30px;right:12%;top:7%;background:linear-gradient(150deg,rgba(255,194,61,.7),rgba(240,162,2,.25));border-color:rgba(255,220,140,.5);animation-delay:.6s,1.8s}
+@keyframes lgPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes lgFloat{from{translate:0 0}to{translate:0 -14px}}
+@media (prefers-reduced-motion:reduce){.lg-orn i,.lg-tile,.lg-peran{animation:none}}
