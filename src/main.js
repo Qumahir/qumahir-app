@@ -51,7 +51,6 @@ const ikPeran = {
   admin: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="4" width="17" height="13" rx="2.5"/><path d="M8 21h8M12 17v4M7.5 13l3-3 2.5 2 4-4.5"/></svg>',
 };
 const NAMA_PERAN = { wali: 'Wali', guru: 'Ustadz', admin: 'Admin' };
-const ornamen = () => `<div class="lg-orn" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i><i class="o5"></i></div>`;
 
 function tampilLogin(err = '') {
   CTX.ready = false;
@@ -71,7 +70,7 @@ function tampilLogin(err = '') {
       <p class="lg-cat">${peranLogin === 'guru' ? 'Gunakan Gmail yang didaftarkan admin Qumahir.' : 'Akun admin & owner masuk dengan Gmail terdaftar.'}</p>
       ${peranLogin === 'admin' ? '<a href="#" class="lg-link" data-adminwa="1">Masuk dengan nomor WA</a>' : ''}
     </div>`;
-  $('#view').innerHTML = `${ornamen()}<div class="lg">
+  $('#view').innerHTML = `<div class="lg">
     <div class="lg-tile"><img src="assets/logo-icon.png" alt="Qumahir"></div>
     <h1 class="lg-h">Assalamu'alaikum</h1>
     <p class="lg-sub">MASUK SEBAGAI ${NAMA_PERAN[peranLogin].toUpperCase()}</p>
@@ -81,7 +80,7 @@ function tampilLogin(err = '') {
     ${JALUR_UJI ? `<button class="lg-coba" data-demo="${peranLogin}">Coba akun contoh ${NAMA_PERAN[peranLogin]}</button>` : ''}
     <div class="lg-atau"><span>MASUK SEBAGAI</span></div>
     <div class="lg-sos">${['wali', 'guru', 'admin'].map((p) => `<button class="lg-peran ${p === peranLogin ? 'on' : ''}" data-pilihlogin="${p}" aria-pressed="${p === peranLogin}">
-      ${ikPeran[p]}<span>${NAMA_PERAN[p]}</span></button>`).join('')}</div>
+      <span class="bul">${ikPeran[p]}</span><span class="lbl">${NAMA_PERAN[p]}</span></button>`).join('')}</div>
     <p class="lg-kaki">NGAJI <b>•</b> TUMBUH <b>•</b> BERKAH</p>
   </div>`;
   const f = $('#fLogin');
