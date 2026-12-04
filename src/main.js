@@ -26,6 +26,13 @@ function layarMasuk(html) {
     ${html}</div>`;
 }
 
+// Tombol akun contoh hanya di jalur uji / lokal.
+const JALUR_UJI = /^(uji\.|localhost|127\.)/.test(location.hostname);
+const AKUN_DEMO = {
+  admin: ['demo-owner-01@demo.qumahir.id', 'admin'],
+  guru: ['demo-guru-11@demo.qumahir.id', 'guru'],
+  wali: ['6281000000021@wa.qumahir.id', 'wali'],
+};
 const ik = {
   hp: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18h3"/></svg>',
   kunci: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2"/></svg>',
@@ -55,6 +62,8 @@ function tampilLogin(err = '') {
     ${GOOGLE_AKTIF ? `<div class="lg-atau"><span>ATAU MASUK DENGAN</span></div>
       <div class="lg-sos"><button class="lg-tilekecil" data-google="1" aria-label="Masuk dengan Google">${ik.g}</button></div>
       <p class="lg-cat">Ustadz/Ustadzah masuk dengan Google</p>` : ''}
+    ${JALUR_UJI ? `<div class="lg-demo"><span>COBA AKUN CONTOH</span><div>
+      <button data-demo="admin">Admin</button><button data-demo="guru">Ustadz</button><button data-demo="wali">Wali</button></div></div>` : ''}
     <p class="lg-kaki">NGAJI <b>•</b> TUMBUH <b>•</b> BERKAH</p>
   </div>`;
   $('#fLogin').onsubmit = async (e) => {
@@ -75,7 +84,9 @@ const ikonG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
 
 async function setelahLogin() {
   layarMasuk('<p class="note" style="padding:40px 0">Memeriksa akun…</p>');
-  CTX.peran = (await api.peranSaya()).filter((p) => p === 'guru' || p === 'wali');
+  const semua = await api.peranSaya();
+  CTX.peran = semua.filter((p) => p === 'guru' || p === 'wali');
+  if (semua.includes('admin') || semua.includes('owner')) CTX.peran.push('admin');
   if (!CTX.peran.length) {
     await api.logout();
     return tampilLogin('Akun ini belum terdaftar di Qumahir. Hubungi admin untuk didaftarkan.');
@@ -86,12 +97,18 @@ async function setelahLogin() {
   tampilPilihPeran();
 }
 
+const ikonAdmin = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="4" width="17" height="13" rx="2.5"/><path d="M8 21h8M12 17v4M7.5 13l3-3 2.5 2 4-4.5"/></svg>';
 function tampilPilihPeran() {
-  layarMasuk(`<h1>Masuk sebagai</h1><p class="sub">Akun Antum terdaftar di dua peran. Bisa diganti kapan saja dari menu Profil.</p>
-    <button class="glass card pilihperan" data-peran="guru"><div class="tico t1">${ikonGuru}</div>
-      <div><b>Ustadz / Ustadzah</b><small>Jadwal mengajar, RPP, laporan, ujroh</small></div></button>
-    <button class="glass card pilihperan" data-peran="wali"><div class="tico t2">${ikonWali}</div>
-      <div><b>Wali murid</b><small>Jadwal ananda, QR absen, laporan & rapor, pembayaran</small></div></button>
+  const opsi = {
+    guru: `<button class="glass card pilihperan" data-peran="guru"><div class="tico t1">${ikonGuru}</div>
+      <div><b>Ustadz / Ustadzah</b><small>Jadwal mengajar, RPP, laporan, ujroh</small></div></button>`,
+    wali: `<button class="glass card pilihperan" data-peran="wali"><div class="tico t2">${ikonWali}</div>
+      <div><b>Wali murid</b><small>Jadwal ananda, QR absen, laporan & rapor, pembayaran</small></div></button>`,
+    admin: `<button class="glass card pilihperan" data-peran="admin"><div class="tico t1">${ikonAdmin}</div>
+      <div><b>Admin / Owner</b><small>Keluarga & kelas, pembayaran, pantau sesi, ujroh</small></div></button>`,
+  };
+  layarMasuk(`<h1>Masuk sebagai</h1><p class="sub">Akun Antum terdaftar di beberapa peran. Bisa diganti kapan saja.</p>
+    ${CTX.peran.map((p) => opsi[p]).join('')}
     <button class="btn ghost" data-keluar="1">Keluar</button>`);
 }
 const ikonGuru = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6.5C6.5 5 9.5 5 12 6.5 14.5 5 17.5 5 20 6.5V19c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0z"/><path d="M12 6.5V19"/></svg>';
@@ -99,6 +116,7 @@ const ikonWali = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" st
 
 async function masukSebagai(peran) {
   simpanPeran(peran);
+  if (peran === 'admin') { location.href = 'admin.html'; return; }
   if (peran === 'wali') {
     return layarMasuk(`<h1>Tampilan Wali</h1><p class="sub">Sedang kami siapkan, insyaAllah segera hadir: jadwal ananda, QR absen, laporan & rapor.</p>
       ${CTX.peran.includes('guru') ? '<button class="btn gold" data-peran="guru">Masuk sebagai Ustadz/Ustadzah</button>' : ''}
@@ -113,10 +131,15 @@ async function masukSebagai(peran) {
 }
 
 document.addEventListener('click', async (e) => {
-  const b = e.target.closest('[data-google],[data-peran],[data-keluar],[data-gantiperan]');
+  const b = e.target.closest('[data-google],[data-peran],[data-keluar],[data-gantiperan],[data-demo]');
   if (!b) return;
   const d = b.dataset;
-  if (d.google) {
+  if (d.demo) {
+    const [email, peran] = AKUN_DEMO[d.demo];
+    b.disabled = true; b.textContent = '…';
+    try { await api.loginEmail(email, '123456'); simpanPeran(peran); await setelahLogin(); }
+    catch (er) { tampilLogin(er.message); }
+  } else if (d.google) {
     b.disabled = true;
     try { await api.loginGoogle(); if (DEMO) await setelahLogin(); } catch (er) { tampilLogin(er.message); }
   } else if (d.peran) masukSebagai(d.peran);

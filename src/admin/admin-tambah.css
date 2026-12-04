@@ -1,0 +1,8 @@
+/* Tambahan untuk aplikasi Admin sungguhan */
+.mi .ct{margin-left:auto;font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:8px;background:rgba(255,255,255,.08);color:var(--muted)}
+.mi .ct+.bd{margin-left:6px}
+input.inp,select.inp{min-height:44px;resize:none}
+select.inp option{background:#05333A;color:#fff}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts a.btn{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.who .roles+.roles{margin-top:6px}

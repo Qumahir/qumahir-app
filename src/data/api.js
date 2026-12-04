@@ -11,7 +11,7 @@ export const GOOGLE_AKTIF = DEMO || import.meta.env.VITE_GOOGLE_AKTIF === '1';
 // Simpan alamat awal sebelum Supabase membaca & membersihkan hasil login Google dari URL.
 export const URL_AWAL = location.search + '&' + location.hash.replace(/^#/, '');
 
-const sb = DEMO ? null : createClient(URL, KEY, { auth: { persistSession: true } });
+export const sb = DEMO ? null : createClient(URL, KEY, { auth: { persistSession: true } });
 
 // Nomor WA → email teknis untuk Supabase Auth (pengguna tidak pernah melihat ini).
 export const normalWA = (wa) => {
@@ -41,6 +41,7 @@ export const api = DEMO ? demo : {
   },
   // Mencocokkan akun login dengan undangan admin (sekali), lalu mengembalikan daftar peran.
   async peranSaya() { return cek(await sb.rpc('klaim_akun')) || []; },
+  async loginEmail(email, pass) { cek(await sb.auth.signInWithPassword({ email, password: pass })); },
   async logout() { await sb.auth.signOut(); },
   async sudahLogin() { return !!(await sb.auth.getSession()).data.session; },
   async ringkas() { return cek(await sb.rpc('guru_ringkas'))[0]; },
