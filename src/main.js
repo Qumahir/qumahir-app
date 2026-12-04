@@ -117,11 +117,7 @@ const ikonWali = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" st
 async function masukSebagai(peran) {
   simpanPeran(peran);
   if (peran === 'admin') { location.href = 'admin.html'; return; }
-  if (peran === 'wali') {
-    return layarMasuk(`<h1>Tampilan Wali</h1><p class="sub">Sedang kami siapkan, insyaAllah segera hadir: jadwal ananda, QR absen, laporan & rapor.</p>
-      ${CTX.peran.includes('guru') ? '<button class="btn gold" data-peran="guru">Masuk sebagai Ustadz/Ustadzah</button>' : ''}
-      <button class="btn ghost" data-keluar="1">Keluar</button>`);
-  }
+  if (peran === 'wali') { location.href = 'wali.html'; return; }
   layarMasuk('<p class="note" style="padding:40px 0">Memuat data…</p>');
   setData(await CTX.muat());
   CTX.ready = true;

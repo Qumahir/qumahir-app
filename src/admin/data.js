@@ -18,7 +18,7 @@ export async function muatAdmin() {
   const hariIni = tgl(new Date());
   const awalBulan = hariIni.slice(0, 7) + '-01';
   const q = (t, sel) => sb.from(t).select(sel);
-  const [guru, anak, kelas, cycle, bayar, sesi, ajuan, ujroh] = await Promise.all([
+  const [guru, anak, kelas, cycle, bayar, sesi, ajuan, ujroh, keberatan] = await Promise.all([
     q('guru', 'id,jk,marhalah,rating_avg,rating_n,area,terverifikasi,profil(nama,no_wa,foto_url,aktif)').then(cek),
     q('anak', 'id,nama,jk,tgl_lahir,wali_id,aktif,dibuat,wali:wali_id(alamat,profil(nama,no_wa))').then(cek),
     q('kelas', 'id,anak_id,guru_id,program,tier,mode,status,posisi,dibuat,jadwal_rutin(hari,jam,aktif)').then(cek),
@@ -28,6 +28,7 @@ export async function muatAdmin() {
       .gte('jadwal_at', new Date(Date.now() - 62 * 864e5).toISOString()).then(cek),
     q('pengajuan_izin', 'id,sesi_id,oleh,jenis,usul_at,alasan,status,dibuat').eq('status', 'menunggu').then(cek),
     q('ujroh_periode', 'id,guru_id,periode,total,status').eq('periode', awalBulan).then(cek),
+    q('keberatan', 'id,sesi_id,oleh,alasan,catatan,status,dibuat').eq('status', 'terbuka').then(cek),
   ]);
 
   const anakById = Object.fromEntries(anak.map((a) => [a.id, a]));
@@ -117,6 +118,14 @@ export async function muatAdmin() {
       guru: s?.guru_id, sesi: s ? tglPendek(s.jadwal_at) : '—', isi: p.alasan,
       bukti: [s ? 'Jadwal semula: ' + tglPendek(s.jadwal_at) : '', p.usul_at ? 'Usulan: ' + tglPendek(p.usul_at) : '', 'Menunggu persetujuan ' + (dariWali ? 'guru' : 'wali')].filter(Boolean),
       sisa: Math.max(0, 24 - umurJam), st: 'Terbuka', ujroh: 0 });
+  });
+  keberatan.forEach((kb) => {
+    const s = sesiById[kb.sesi_id]; const a = anakById[s?.anak_id];
+    const umurJam = Math.floor((Date.now() - new Date(kb.dibuat)) / 36e5);
+    KASUS.push({ id: 'B' + kb.id, kb: kb.id, jenis: 'Keberatan wali', dari: `${waliNama(a)} (wali ${a?.nama || ''})`, guru: s?.guru_id,
+      sesi: s ? tglPendek(s.jadwal_at) : '—', isi: kb.alasan + (kb.catatan ? ' — ' + kb.catatan : ''),
+      bukti: s ? [s.absen_at ? 'Absen ' + jam(s.absen_at) + (s.absen_cara === 'qr' ? ' (QR)' : '') : 'Tanpa absen', s.laporan_at ? 'Laporan diisi ' + jam(s.laporan_at) : 'Laporan belum ada'] : [],
+      sisa: Math.max(0, 24 - umurJam), st: 'Terbuka', ujroh: s?.mode === 'offline' ? 63000 : 55000 });
   });
   sesi.filter((s) => s.rating_wali && s.rating_wali <= 3 && Date.now() - new Date(s.jadwal_at) < 14 * 864e5).forEach((s) => {
     const a = anakById[s.anak_id];

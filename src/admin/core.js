@@ -461,7 +461,7 @@ document.addEventListener('click',e=>{
   else if(d.ganti){openDr(drGanti(+d.ganti))}
   else if(d.pakaiganti){const [i,gid]=d.pakaiganti.split('|');const s=SESI[+i];s.guru=gid;s.st='Terjadwal';s.alasan='Guru pengganti';closeDr();render();toast('Permintaan pengganti dikirim ke '+gnm(gid))}
   else if(d.kasus){openDr(drKasus(d.kasus))}
-  else if(d.putus){const [id,ket]=d.putus.split('|');const k=KASUS.find(x=>x.id===id);if(k&&k.pj){CTX.aksi('putus',{id:k.pj,setuju:ket==='setuju'},ket==='setuju'?'Ajuan disetujui · jadwal diperbarui':'Ajuan ditolak')}else{k.st='Selesai';k.sisa=0;closeDr();render();toast('Diputuskan: '+ket)}}
+  else if(d.putus){const [id,ket]=d.putus.split('|');const k=KASUS.find(x=>x.id===id);if(k&&k.pj){CTX.aksi('putus',{id:k.pj,setuju:ket==='setuju'},ket==='setuju'?'Ajuan disetujui · jadwal diperbarui':'Ajuan ditolak')}else if(k&&k.kb){CTX.aksi('keberatan',{id:k.kb,ket},'Diputuskan: '+ket)}else{k.st='Selesai';k.sisa=0;closeDr();render();toast('Diputuskan: '+ket)}}
   else if(d.ujstep){const s=+d.ujstep;if(s===2&&ROLE!=='owner')return;CTX.aksi('ujroh',s,['','Diajukan ke Owner','Pencairan disetujui','Ditandai sudah ditransfer'][s])}
   else if(d.salin==='keu'){toast('Ringkasan keuangan disalin')}
   else if(d.salin){const txt=GURU.filter(x=>x.st==='Aktif').map(x=>x.g+' '+x.n+'\t'+ujrohGuru(x).total).join('\n');try{navigator.clipboard.writeText(txt).then(()=>toast('Daftar transfer disalin'),()=>toast('Salin tidak diizinkan di pratinjau'))}catch(_){toast('Salin tidak diizinkan di pratinjau')}}

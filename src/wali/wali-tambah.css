@@ -1,0 +1,4 @@
+/* Tambahan aplikasi Wali sungguhan */
+.qwrap small{display:block;padding:80px 0}
+a.btn{display:flex;align-items:center;justify-content:center;gap:8px}
+.err{color:#ffb4a8;font-size:13px;min-height:16px;margin:6px 2px}

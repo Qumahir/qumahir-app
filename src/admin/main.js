@@ -28,6 +28,7 @@ CTX.aksi = async (jenis, arg, pesan) => {
     else if (jenis === 'aktifkan') { const { error } = await sb.from('guru').update({ terverifikasi: true }).eq('id', arg); if (error) throw error; }
     else if (jenis === 'nonaktif') { const { error } = await sb.from('profil').update({ aktif: false }).eq('id', arg); if (error) throw error; }
     else if (jenis === 'putus') await rpc('putus_pengajuan', { p_id: arg.id, p_setuju: arg.setuju });
+    else if (jenis === 'keberatan') { const { error } = await sb.from('keberatan').update({ status: 'selesai', keputusan: arg.ket }).eq('id', arg.id); if (error) throw error; }
     else if (jenis === 'cyclebaru') await rpc('admin_cycle_baru', { p_kelas: arg });
     else if (jenis === 'ujroh') {
       const butuh = ['', 'draft', 'diajukan', 'disetujui'][arg];

@@ -3,7 +3,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
   base: './',
-  build: { rollupOptions: { input: { main: 'index.html', admin: 'admin.html' } } },
+  build: { rollupOptions: { input: { main: 'index.html', admin: 'admin.html', wali: 'wali.html' } } },
   plugins: [
     VitePWA({
       registerType: 'autoUpdate',
