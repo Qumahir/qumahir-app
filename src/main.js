@@ -1,5 +1,7 @@
 import './guru.css';
 import './app.css';
+import './sambut.css';
+import { tampilSambut, sudahDisambut } from './sambut.js';
 import { api, DEMO, GOOGLE_AKTIF, normalWA, URL_AWAL } from './data/api.js';
 import { muatData } from './data/peta.js';
 import { CTX, setData, render } from './ui.js';
@@ -112,6 +114,11 @@ function errorDariURL() {
 (async () => {
   const salah = errorDariURL();
   if (salah) return tampilLogin(salah);
-  try { (await api.sudahLogin()) ? await setelahLogin() : tampilLogin(); }
+  try {
+    if (await api.sudahLogin()) return await setelahLogin();
+    tampilLogin();
+    // Layar sambutan penuh hanya untuk kunjungan pertama; ?sambut di URL untuk melihatnya lagi.
+    if (!sudahDisambut() || /[?&]sambut/.test(location.search)) tampilSambut({});
+  }
   catch (e) { tampilLogin(e.message); }
 })();
