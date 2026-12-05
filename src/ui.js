@@ -270,7 +270,7 @@ function komunitasHome(){
   ${TANT.map(t=>`<section class="glass tant"><div class="uhd">${svg(t.ic,16)}<b>${t.tipe}</b><small>${t.sisa}</small></div><h4>${t.t}</h4>
     <div class="bar"><i style="width:${Math.min(100,t.total/t.target*100)}%"></i></div>
     <div class="mmeta" style="margin:6px 0 0"><span><b style="color:#fff">${t.total}</b> dari ${t.target} · bersama semua guru</span><span>Kontribusi antum: <b style="color:var(--amber2)">${t.saya}</b></span></div>
-    <p class="hd">${svg('gift',14)} ${t.hadiah}</p>${t.id==='T1'?`<button class="btn gold" data-tantshare="${t.id}">${svg('share',17)} Bagikan ajakan mengaji</button>`:''}</section>`).join('')}
+    <p class="hd">${svg('gift',14)} ${t.hadiah}</p>${t.bisaBagikan?`<button class="btn gold" data-tantshare="${t.id}">${svg('share',17)} Bagikan ajakan mengaji</button>`:''}</section>`).join('')}
   <button class="glass ruangbtn" data-tab="ruang"><span class="tico t2">${svg('chat',18)}</span><span style="flex:1;text-align:left"><b>Ruang Qumahir</b><small>${RUANG.length} kabar baru dari asatidz</small></span>›</button>`;
 }
 function pageRuang(){
@@ -445,8 +445,8 @@ document.addEventListener('click',e=>{
   else if(ds.kirim){const j=byId(ds.kirim);
     if(LAP.hadir==='Hadir'&&KOMP.some(k=>!LAP.nilai[k])){LAP.err='Isi nilai keempat kompetensi dulu ya.';bukaSheet('lapor',j.id);return}
     kirimLap(j)}
-  else if(ds.amin){const u=UMUM.find(x=>x.id===ds.amin);u.saya=!u.saya;u.n+=u.saya?1:-1;const y=scrollY;render();scrollTo(0,y)}
-  else if(ds.tantshare){const t=TANT.find(x=>x.id===ds.tantshare);t.saya++;t.total++;const y=scrollY;render();scrollTo(0,y);toast('Ajakan siap dibagikan · kontribusi antum '+t.saya)}
+  else if(ds.amin){const u=UMUM.find(x=>x.id===ds.amin);u.saya=!u.saya;u.n+=u.saya?1:-1;const y=scrollY;render();scrollTo(0,y);if(!CTX.DEMO)CTX.api.amin(u.id).catch(er=>toast(er.message))}
+  else if(ds.tantshare){const t=TANT.find(x=>x.id===ds.tantshare);t.saya++;t.total++;const y=scrollY;render();scrollTo(0,y);if(!CTX.DEMO)CTX.api.tantBagikan(t.id).catch(er=>toast(er.message));CTX.bagikanAjakan&&CTX.bagikanAjakan();toast('Ajakan siap dibagikan · kontribusi antum '+t.saya)}
   else if(ds.rf){fRuang=ds.rf;render()}
   else if(ds.rkat){window.RKAT=ds.rkat;document.querySelectorAll('[data-rkat]').forEach(b=>b.classList.toggle('on',b===t))}
   else if(ds.rkirim&&!CTX.DEMO){toast('Ruang Qumahir aktif di Fase 2 · insyaAllah segera')}
@@ -464,7 +464,7 @@ function toast(msg){let t=document.getElementById('toast');if(!t){t=document.cre
 /* ===== Jembatan ke server ===== */
 export function setData(d) {
   GURU = d.GURU; MURID = d.MURID; JADWAL = d.JADWAL; SLOT = hitungSlot();
-  if (!CTX.DEMO) { UMUM = []; TANT = []; RUANG = []; }
+  if (!CTX.DEMO) { UMUM = d.KOM ? d.KOM.UMUM : []; TANT = d.KOM ? d.KOM.TANT : []; RUANG = []; }
 }
 export { render };
 

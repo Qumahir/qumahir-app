@@ -13,7 +13,7 @@ const umur = (t) => (t ? Math.floor((Date.now() - new Date(t)) / 31557600000) : 
 const cek = ({ data, error }) => { if (error) throw new Error(error.message); return data; };
 
 export async function muatWali(uid) {
-  const [profil, wali, anak, kelas, cycle, sesi, ajuan, bayar, guru] = await Promise.all([
+  const [profil, wali, anak, kelas, cycle, sesi, ajuan, bayar, guru, promo] = await Promise.all([
     sb.from('profil').select('nama,harus_ganti_pin').eq('id', uid).single().then(cek),
     sb.from('wali').select('alamat').eq('id', uid).maybeSingle().then(cek),
     sb.from('anak').select('id,nama,jk,tgl_lahir,sekolah').eq('wali_id', uid).eq('aktif', true).order('dibuat').then(cek),
@@ -24,7 +24,9 @@ export async function muatWali(uid) {
     sb.from('pengajuan_izin').select('id,sesi_id,oleh,jenis,usul_at,alasan,status').eq('status', 'menunggu').then(cek),
     sb.from('pembayaran').select('id,cycle_id,jumlah,status,dibuat,diperiksa_at').order('dibuat', { ascending: false }).then(cek),
     sb.from('kartu_guru').select('id,nama,foto_url,jk,marhalah,rating_avg,rating_n').then(cek),
+    sb.from('promo').select('id,judul,ket').eq('aktif', true).order('urut').order('dibuat').then(cek).catch(() => []),
   ]);
+  const PROMO = promo.map((p, i) => ({ id: p.id, t: p.judul, s: p.ket || '', c: 'abc'[i % 3], ic: ['heart', 'murid', 'alif'][i % 3] }));
 
   const guruById = Object.fromEntries(guru.map((g) => [g.id, g]));
   const anakById = Object.fromEntries(anak.map((a) => [a.id, a]));
@@ -120,5 +122,5 @@ export async function muatWali(uid) {
     nama, panggil, sapa: /^(Ibu|Bu)\b/i.test(nama) ? 'Ibu' : 'Bapak', inisial: (panggil[0] || 'W').toUpperCase(),
     alamat: wali?.alamat || '—', pendamping: ['HP lain dengan akun yang sama'], voucher: [],
   };
-  return { data: { WALI, GURU, ANAK, PENDING, RIWAYAT, JADWAL, BAYAR, LIVE }, harusGanti: !!profil.harus_ganti_pin };
+  return { data: { WALI, GURU, ANAK, PENDING, RIWAYAT, JADWAL, BAYAR, LIVE, PROMO }, harusGanti: !!profil.harus_ganti_pin };
 }

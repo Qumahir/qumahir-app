@@ -52,5 +52,17 @@ export async function muatData(api, DEMO) {
       status, lbl, start: s.absen_at ? new Date(s.absen_at).getTime() : Date.now(),
     };
   });
-  return { GURU, MURID, JADWAL, RPPK };
+  // Tantangan & pengumuman dari admin (gagal dimuat → kosong, tidak mengganggu beranda).
+  let KOM = { TANT: [], UMUM: [] };
+  if (!DEMO && api.komunitas) {
+    try {
+      const k = await api.komunitas();
+      const sisa = (t) => { const h = Math.ceil((new Date(t.selesai + 'T23:59:59+07:00') - Date.now()) / 864e5); return h > 0 ? h + ' hari lagi' : 'hari terakhir'; };
+      KOM.TANT = (k.tantangan || []).map((t) => ({ id: t.id, tipe: t.tipe === 'Bulanan' ? 'Tantangan bulan ini' : 'Tantangan pekan ini', t: t.judul,
+        target: t.target, total: t.total, saya: t.saya, sisa: sisa(t), hadiah: t.hadiah || '', ic: t.ukur === 'Ketukan Bagikan' ? 'share' : 'test',
+        ukur: t.ukur, bisaBagikan: t.ukur === 'Ketukan Bagikan' }));
+      KOM.UMUM = (k.pengumuman || []).map((u) => ({ id: u.id, jenis: u.jenis === 'Doa' ? 'Doa' : 'Ucapan', t: u.isi, dari: 'Admin Qumahir', n: u.n, saya: u.saya }));
+    } catch { /* abaikan */ }
+  }
+  return { GURU, MURID, JADWAL, RPPK, KOM };
 }

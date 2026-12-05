@@ -18,7 +18,7 @@ export async function muatAdmin() {
   const hariIni = tgl(new Date());
   const awalBulan = hariIni.slice(0, 7) + '-01';
   const q = (t, sel) => sb.from(t).select(sel);
-  const [guru, anak, kelas, cycle, bayar, sesi, ajuan, ujroh, keberatan] = await Promise.all([
+  const [guru, anak, kelas, cycle, bayar, sesi, ajuan, ujroh, keberatan, kom, promo] = await Promise.all([
     q('guru', 'id,jk,marhalah,rating_avg,rating_n,area,terverifikasi,profil(nama,no_wa,foto_url,aktif)').then(cek),
     q('anak', 'id,nama,jk,tgl_lahir,wali_id,aktif,dibuat,wali:wali_id(alamat,profil(nama,no_wa))').then(cek),
     q('kelas', 'id,anak_id,guru_id,program,tier,mode,status,posisi,dibuat,jadwal_rutin(hari,jam,aktif)').then(cek),
@@ -29,7 +29,14 @@ export async function muatAdmin() {
     q('pengajuan_izin', 'id,sesi_id,oleh,jenis,usul_at,alasan,status,dibuat').eq('status', 'menunggu').then(cek),
     q('ujroh_periode', 'id,guru_id,periode,total,status').eq('periode', awalBulan).then(cek),
     q('keberatan', 'id,sesi_id,oleh,alasan,catatan,status,dibuat').eq('status', 'terbuka').then(cek),
+    sb.rpc('komunitas').then(cek).catch(() => ({})),
+    q('promo', 'id,judul,ket,aktif,klik,urut,dibuat').order('urut').order('dibuat').then(cek).catch(() => []),
   ]);
+  const hariLagi = (d) => { const h = Math.ceil((new Date(d + 'T23:59:59+07:00') - Date.now()) / 864e5); return h > 0 ? h + ' hari' : 'berakhir'; };
+  const kapan = (d) => { const j = Math.floor((Date.now() - new Date(d)) / 36e5); return j < 1 ? 'Baru saja' : j < 24 ? j + ' jam lalu' : Math.floor(j / 24) + ' hari lalu'; };
+  const TANT = (kom.tantangan || []).map((t) => ({ id: t.id, t: t.judul, tipe: t.tipe, target: t.target, total: t.total, ukur: t.ukur, hadiah: t.hadiah || '—', sisa: hariLagi(t.selesai), on: t.aktif }));
+  const UMUM = (kom.pengumuman || []).map((u) => ({ id: u.id, jenis: u.jenis === 'Doa' ? 'Doa' : 'Ucapan', t: u.isi, n: u.n, w: kapan(u.dibuat) }));
+  const PROMO = promo.map((p) => ({ id: p.id, t: p.judul, s: p.ket || '', on: p.aktif, klik: p.klik, daftar: 0 }));
 
   const anakById = Object.fromEntries(anak.map((a) => [a.id, a]));
   const kelasById = Object.fromEntries(kelas.map((k) => [k.id, k]));
@@ -155,5 +162,5 @@ export async function muatAdmin() {
     bintang: rating.length ? (rating.reduce((t, x) => t + x.b, 0) / rating.length).toFixed(2).replace('.', ',') : '—',
     belumKonfirm: sesi.filter((s) => s.laporan_at && !s.rating_wali).length,
   };
-  return { data: { GURU, DAFTAR, BAYAR, SESI, KASUS, UJROH }, stat, anak, guru: GURU, ujrohIds: UJROH.ids };
+  return { data: { GURU, DAFTAR, BAYAR, SESI, KASUS, UJROH, TANT, UMUM, PROMO }, stat, anak, guru: GURU, ujrohIds: UJROH.ids };
 }

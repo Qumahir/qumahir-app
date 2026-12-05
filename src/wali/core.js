@@ -116,7 +116,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* ================= STATE ================= */
 const TERAP=(d)=>{Object.assign(WALI,d.WALI);Object.keys(GURU).forEach(k=>delete GURU[k]);Object.assign(GURU,d.GURU);
   ANAK.splice(0,ANAK.length,...d.ANAK);PENDING=d.PENDING;RIWAYAT.splice(0,RIWAYAT.length,...d.RIWAYAT);
-  JADWAL.splice(0,JADWAL.length,...d.JADWAL);BAYAR.splice(0,BAYAR.length,...d.BAYAR);LIVE=d.LIVE;};
+  JADWAL.splice(0,JADWAL.length,...d.JADWAL);BAYAR.splice(0,BAYAR.length,...d.BAYAR);LIVE=d.LIVE;
+  if(d.PROMO)PROMO.splice(0,PROMO.length,...d.PROMO);};
 TERAP(CTX.data);
 let tab='beranda', anakIdx=0, bintangPilih=0, alasanRendah='', vnPlay=false, UB=null, PAY={voucher:true,metode:'qris',step:'pilih'}, CAP=null;
 const view=document.getElementById('view'), sheet=document.getElementById('sheet');

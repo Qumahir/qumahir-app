@@ -63,6 +63,9 @@ export const api = DEMO ? demo : {
     const { data: { user } } = await sb.auth.getUser();
     return cek(await sb.from('pengajuan_izin').insert({ sesi_id: sesiId, oleh: user.id, jenis, alasan, usul_at: usulAt }));
   },
+  async komunitas() { return cek(await sb.rpc('komunitas')); },
+  async amin(id) { return cek(await sb.rpc('pengumuman_reaksi_ubah', { p_id: id })); },
+  async tantBagikan(id) { return cek(await sb.rpc('tantangan_bagikan', { p_id: id })); },
   async ujroh() {
     const per = cek(await sb.from('ujroh_periode').select('*').order('periode', { ascending: false }).limit(6));
     const ids = per.map((p) => p.id);

@@ -431,7 +431,8 @@ const mobAkun=()=>`<div class="mobakun glass"><div><b>${esc(CTX.nama)}</b><small
 function render(){document.getElementById('side').innerHTML=side();view.innerHTML=mobAkun()+P[tab]();}
 CTX.openDr=openDr;CTX.closeDr=()=>dr.classList.add('hidden');CTX.toast=m=>toast(m);CTX.render=()=>render();CTX.esc=esc;CTX.svg=svg;CTX.rp=rp;CTX.g=id=>g(id);
 CTX.segarkan=(d)=>{GURU.splice(0,GURU.length,...d.GURU);DAFTAR.splice(0,DAFTAR.length,...d.DAFTAR);BAYAR.splice(0,BAYAR.length,...d.BAYAR);
-  SESI.splice(0,SESI.length,...d.SESI);KASUS.splice(0,KASUS.length,...d.KASUS);UJROH.periode=d.UJROH.periode;UJROH.step=d.UJROH.step;APPROVAL.length=0;render();};
+  SESI.splice(0,SESI.length,...d.SESI);KASUS.splice(0,KASUS.length,...d.KASUS);UJROH.periode=d.UJROH.periode;UJROH.step=d.UJROH.step;APPROVAL.length=0;
+  TANT=d.TANT;UMUM=d.UMUM;PROMO=d.PROMO;render();};
 function openDr(html){dr.innerHTML=`<div class="dr" role="dialog">${html}<div class="acts"><button class="btn" data-close="1">Tutup</button></div></div>`;dr.classList.remove('hidden');}
 const closeDr=()=>dr.classList.add('hidden');
 function toast(m){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t)}t.textContent=m;t.className='show';clearTimeout(t._h);t._h=setTimeout(()=>t.className='',2600)}
@@ -467,9 +468,9 @@ document.addEventListener('click',e=>{
   else if(d.ujstep){const s=+d.ujstep;if(s===2&&ROLE!=='owner')return;CTX.aksi('ujroh',s,['','Diajukan ke Owner','Pencairan disetujui','Ditandai sudah ditransfer'][s])}
   else if(d.salin==='keu'){toast('Ringkasan keuangan disalin')}
   else if(d.salin){const txt=GURU.filter(x=>x.st==='Aktif').map(x=>x.g+' '+x.n+'\t'+ujrohGuru(x).total).join('\n');try{navigator.clipboard.writeText(txt).then(()=>toast('Daftar transfer disalin'),()=>toast('Salin tidak diizinkan di pratinjau'))}catch(_){toast('Salin tidak diizinkan di pratinjau')}}
-  else if(d.promo){const p=PROMO[+d.promo];if(!p.on&&SET.appr.promo&&ROLE!=='owner'){toast('Promo baru perlu persetujuan Owner');return}p.on=!p.on;render()}
+  else if(d.promo){const p=PROMO[+d.promo];if(!p.on&&SET.appr.promo&&ROLE!=='owner'){toast('Promo baru perlu persetujuan Owner');return}CTX.aksi('promoAktif',{id:p.id,aktif:!p.on},p.on?'Promo diturunkan':'Promo tayang di beranda wali')}
   else if(d.promobaru){openDr(`<h2>Promo <em>baru</em></h2><p class="lead">Tampil di beranda wali & poster resmi guru.</p><div class="fld"><label>Judul</label><input class="inp" id="pj" placeholder="Contoh: Kelas Tahsin Ramadhan"></div><div class="fld"><label>Keterangan singkat</label><input class="inp" id="ps" placeholder="Contoh: 8 sesi · kuota 15 anak"></div><div class="acts"><button class="btn gold" data-simpanpromo="1">Simpan sebagai draft</button></div>`)}
-  else if(d.simpanpromo){const tj=document.getElementById('pj').value.trim(),ts=document.getElementById('ps').value.trim();if(!tj){toast('Isi judul dulu');return}PROMO.push({t:tj,s:ts||'Draft',on:false,klik:0,daftar:0});closeDr();render();toast('Promo tersimpan sebagai draft')}
+  else if(d.simpanpromo){const tj=document.getElementById('pj').value.trim(),ts=document.getElementById('ps').value.trim();if(!tj){toast('Isi judul dulu');return}CTX.aksi('promoBaru',{judul:tj,ket:ts},'Promo tersimpan sebagai draft · aktifkan untuk menayangkan')}
   else if(d.ap){if(ROLE!=='owner')return;SET.appr[d.ap]=!SET.appr[d.ap];render()}
   else if(d.simpanset){document.querySelectorAll('[data-set]').forEach(i=>SET[i.dataset.set]=+i.value);render();toast('Pengaturan disimpan')}
   else if(d.fa){fAsm=d.fa;render()} else if(d.fr){fRef=d.fr;render()}
@@ -477,10 +478,10 @@ document.addEventListener('click',e=>{
   else if(d.simpannilai){const a=ASMG[+d.simpannilai];const v=[0,1,2].map(j=>+document.getElementById('nl'+j).value||0);if(v.some(x=>x<1||x>100)){toast('Isi ketiga nilai 1–100');return}a.sk=v;const avg=v.reduce((s,x)=>s+x,0)/3;a.hasil=avg>=75&&Math.min(...v)>=70?'Lulus':'Remedial';closeDr();render();toast('Nilai tersimpan · '+a.hasil)}
   else if(d.ref){const [i,st]=d.ref.split('|');REF[+i].st=st;render();toast(st==='Cair'?'Referal disahkan':'Referal ditolak · pengajak diberi tahu')}
   else if(d.tantbaru){openDr(drTant())}
-  else if(d.simpantant){const tj=document.getElementById('tj').value.trim();if(!tj){toast('Isi judul tantangan');return}TANT.unshift({t:tj,tipe:document.getElementById('tp').value,target:+document.getElementById('tt').value||100,total:0,ukur:document.getElementById('tu').value,hadiah:document.getElementById('th').value||'Apresiasi di Ruang',sisa:document.getElementById('tp').value==='Mingguan'?'7 hari':'30 hari',on:true});closeDr();render();toast('Tantangan tayang di aplikasi semua guru')}
+  else if(d.simpantant){const v=id=>document.getElementById(id).value;const tj=v('tj').trim();if(!tj){toast('Isi judul tantangan');return}CTX.aksi('tantBaru',{judul:tj,tipe:v('tp'),target:+v('tt')||100,ukur:v('tu'),hadiah:v('th')||'Apresiasi di Ruang'},'Tantangan tayang di aplikasi semua guru')}
   else if(d.umumbaru){openDr(drUmum())}
-  else if(d.simpanumum){const ut=document.getElementById('ut').value.trim();if(!ut){toast('Isi pengumuman dulu');return}UMUM.unshift({jenis:document.getElementById('uj').value,t:ut,n:0,w:'Baru saja'});closeDr();render();toast('Terkirim ke semua guru')}
-  else if(d.tant){const t=TANT[+d.tant];t.on=!t.on;render()}
+  else if(d.simpanumum){const ut=document.getElementById('ut').value.trim();if(!ut){toast('Isi pengumuman dulu');return}CTX.aksi('umumBaru',{jenis:document.getElementById('uj').value,isi:ut},'Terkirim ke aplikasi semua guru')}
+  else if(d.tant){const t=TANT[+d.tant];CTX.aksi('tantAktif',{id:t.id,aktif:!t.on},t.on?'Tantangan disembunyikan':'Tantangan tayang di aplikasi guru')}
   else if(d.mod){const [i,st]=d.mod.split('|');LAPOR.splice(+i,1);render();toast('Kiriman: '+st)}
   else if(d.cektempat){HALQ[+d.cektempat].cek='Lolos';render();toast('Tempat halaqah lolos cek · halaqah aktif')}
   else if(d.tpqaktif){const t=TPQ[+d.tpqaktif];t.st='Uji coba';t.paket='Uji coba 3 bulan';t.sisa='90 hari';t.santri=45;t.ustadz=5;render();toast(t.n+' mulai uji coba 3 bulan')}

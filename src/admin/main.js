@@ -9,7 +9,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const ke = (u) => { location.href = u; };
 
 // Modul yang masih memakai data contoh (belum tersambung database).
-const CONTOH = new Set(['keu', 'asm', 'ref', 'kom', 'halq', 'promo', 'set']);
+const CONTOH = new Set(['keu', 'asm', 'ref', 'halq', 'set']);
 const CTX = { CONTOH };
 let mulai = false;
 
@@ -29,6 +29,17 @@ CTX.aksi = async (jenis, arg, pesan) => {
     else if (jenis === 'nonaktif') { const { error } = await sb.from('profil').update({ aktif: false }).eq('id', arg); if (error) throw error; }
     else if (jenis === 'putus') await rpc('putus_pengajuan', { p_id: arg.id, p_setuju: arg.setuju });
     else if (jenis === 'keberatan') { const { error } = await sb.from('keberatan').update({ status: 'selesai', keputusan: arg.ket }).eq('id', arg.id); if (error) throw error; }
+    else if (jenis === 'tantBaru') {
+      const selesai = new Date(Date.now() + (arg.tipe === 'Bulanan' ? 30 : 7) * 864e5).toISOString().slice(0, 10);
+      const { error } = await sb.from('tantangan').insert({ judul: arg.judul, tipe: arg.tipe, target: arg.target, ukur: arg.ukur, hadiah: arg.hadiah, selesai }); if (error) throw error;
+    }
+    else if (jenis === 'tantAktif') { const { error } = await sb.from('tantangan').update({ aktif: arg.aktif }).eq('id', arg.id); if (error) throw error; }
+    else if (jenis === 'umumBaru') {
+      const jenisDb = arg.jenis === 'Doa' ? 'Doa' : arg.jenis === 'Ucapan' ? 'Ucapan' : 'Pengumuman';
+      const { error } = await sb.from('pengumuman').insert({ jenis: jenisDb, isi: arg.isi }); if (error) throw error;
+    }
+    else if (jenis === 'promoBaru') { const { error } = await sb.from('promo').insert({ judul: arg.judul, ket: arg.ket || null, aktif: false }); if (error) throw error; }
+    else if (jenis === 'promoAktif') { const { error } = await sb.from('promo').update({ aktif: arg.aktif }).eq('id', arg.id); if (error) throw error; }
     else if (jenis === 'cyclebaru') await rpc('admin_cycle_baru', { p_kelas: arg });
     else if (jenis === 'ujroh') {
       const butuh = ['', 'draft', 'diajukan', 'disetujui'][arg];
