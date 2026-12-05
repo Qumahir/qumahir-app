@@ -51,6 +51,14 @@ const ikPeran = {
   admin: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="4" width="17" height="13" rx="2.5"/><path d="M8 21h8M12 17v4M7.5 13l3-3 2.5 2 4-4.5"/></svg>',
 };
 const NAMA_PERAN = { wali: 'Wali', guru: 'Ustadz', admin: 'Admin' };
+const mintaPeran = (p) => { try { sessionStorage.setItem('qm-minta', p); } catch {} };
+const ambilMinta = () => { try { const p = sessionStorage.getItem('qm-minta'); sessionStorage.removeItem('qm-minta'); return p; } catch { return null; } };
+function tampilBedaPeran(minta) {
+  const ada = CTX.peran.map((p) => `<button class="btn gold" data-peran="${p}">Masuk sebagai ${p === 'guru' ? 'Ustadz/Ustadzah' : p === 'wali' ? 'Wali' : 'Admin'}</button>`).join('');
+  layarMasuk(`<h1>Bukan akun ${NAMA_PERAN[minta]}</h1>
+    <p class="sub">Akun yang Antum pakai tidak terdaftar sebagai ${NAMA_PERAN[minta]}. Keluar lalu masuk dengan akun ${NAMA_PERAN[minta]}, atau lanjutkan dengan peran yang ada.</p>
+    <button class="btn" data-keluar="1">Keluar & ganti akun</button>${ada}`);
+}
 
 function tampilLogin(err = '') {
   CTX.ready = false;
@@ -91,7 +99,7 @@ function tampilLogin(err = '') {
       if (normalWA(fd.get('wa')).length < 10) return tampilLogin('Nomor WA belum lengkap');
       if (String(fd.get('pin')).length < 6) return tampilLogin('PIN harus 6 digit');
       b.textContent = 'Memeriksa…'; e.target.querySelector('.lg-btn').disabled = true;
-      simpanPeran(peranLogin);
+      simpanPeran(peranLogin); mintaPeran(peranLogin);
       try { await api.login(fd.get('wa'), fd.get('pin')); await setelahLogin(); }
       catch (er) { tampilLogin(er.message); }
     };
@@ -112,6 +120,9 @@ async function setelahLogin() {
     await api.logout();
     return tampilLogin('Akun ini belum terdaftar di Qumahir. Hubungi admin untuk didaftarkan.');
   }
+  // Peran yang dipilih di layar login tapi tidak dimiliki akun ini → beri tahu, jangan diam-diam masuk peran lain.
+  const minta = ambilMinta();
+  if (minta && !CTX.peran.includes(minta)) return tampilBedaPeran(minta);
   const pilih = peranTersimpan();
   if (CTX.peran.length === 1) return masukSebagai(CTX.peran[0]);
   if (pilih && CTX.peran.includes(pilih)) return masukSebagai(pilih);
@@ -160,10 +171,10 @@ document.addEventListener('click', async (e) => {
   if (d.demo) {
     const [email, peran] = AKUN_DEMO[d.demo];
     b.disabled = true; b.textContent = '…';
-    try { await api.loginEmail(email, '123456'); simpanPeran(peran); await setelahLogin(); }
+    try { await api.loginEmail(email, '123456'); simpanPeran(peran); mintaPeran(peran); await setelahLogin(); }
     catch (er) { tampilLogin(er.message); }
   } else if (d.google) {
-    b.disabled = true; simpanPeran(peranLogin);
+    b.disabled = true; simpanPeran(peranLogin); mintaPeran(peranLogin);
     try { await api.loginGoogle(); if (DEMO) await setelahLogin(); } catch (er) { tampilLogin(er.message); }
   } else if (d.peran) masukSebagai(d.peran);
   else if (d.keluar) CTX.logout();
