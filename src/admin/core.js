@@ -426,7 +426,9 @@ function pSet(){
 /* ================= RENDER ================= */
 const P={kom:pKom,halq:pHalq,keu:pKeu,asm:pAsm,ref:pRef,beranda:pBeranda,daftar:pDaftar,bayar:pBayar,guru:pGuru,sesi:pSesi,kasus:pKasus,ujroh:pUjroh,promo:pPromo,set:pSet};
 const view=document.getElementById('view'),dr=document.getElementById('drawer');
-function render(){document.getElementById('side').innerHTML=side();view.innerHTML=P[tab]();}
+const mobAkun=()=>`<div class="mobakun glass"><div><b>${esc(CTX.nama)}</b><small>${ROLE==='owner'?'Owner':'Admin'}${CTX.demo?' · akun contoh':''}</small></div>
+  <div class="roles">${CTX.peranLain?'<button data-gantiperan="1">Ganti peran</button>':''}${CTX.bisaReset?'<button data-resetdemo="1">Reset</button>':''}<button data-keluar="1">Keluar</button></div></div>`;
+function render(){document.getElementById('side').innerHTML=side();view.innerHTML=mobAkun()+P[tab]();}
 CTX.openDr=openDr;CTX.closeDr=()=>dr.classList.add('hidden');CTX.toast=m=>toast(m);CTX.render=()=>render();CTX.esc=esc;CTX.svg=svg;CTX.rp=rp;CTX.g=id=>g(id);
 CTX.segarkan=(d)=>{GURU.splice(0,GURU.length,...d.GURU);DAFTAR.splice(0,DAFTAR.length,...d.DAFTAR);BAYAR.splice(0,BAYAR.length,...d.BAYAR);
   SESI.splice(0,SESI.length,...d.SESI);KASUS.splice(0,KASUS.length,...d.KASUS);UJROH.periode=d.UJROH.periode;UJROH.step=d.UJROH.step;APPROVAL.length=0;render();};

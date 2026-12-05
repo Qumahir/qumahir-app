@@ -6,3 +6,10 @@ select.inp option{background:#05333A;color:#fff}
 .dua{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .acts a.btn{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .who .roles+.roles{margin-top:6px}
+/* Bar akun di HP (menu samping disembunyikan di layar kecil) */
+.mobakun{display:none}
+@media(max-width:820px){
+  .mobakun{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:16px;margin-bottom:12px;font-size:13px}
+  .mobakun b{display:block;font-size:14px}.mobakun small{color:var(--muted)}
+  .mobakun .roles{flex-shrink:0}
+}
